@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --color-ink: #17211f;
+  --color-muted: #52615d;
+  --color-paper: #fff8e8;
+  --color-sand: #f4dfa8;
+  --color-sky: #b8ecdf;
+  --color-coral: #f36f45;
+  --color-coral-dark: #b94829;
+  --color-fern: #2f7d64;
+  --color-white: #ffffff;
+  --shadow-card: 0 22px 60px rgb(23 33 31 / 18%);
+  --radius-lg: 34px;
+  --radius-md: 22px;
+  --space-page: clamp(1rem, 3vw, 2.5rem);
+  --touch-target: 56px;
+  --font-display: "Trebuchet MS", "Avenir Next Rounded", sans-serif;
+  --font-body: "Verdana", "Avenir Next", sans-serif;
+}

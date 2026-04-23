@@ -1,0 +1,219 @@
+@import "./tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgb(184 236 223 / 90%), transparent 30rem),
+    linear-gradient(135deg, var(--color-paper), var(--color-sand));
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  min-height: 100vh;
+  padding: var(--space-page);
+  align-items: center;
+}
+
+.hero-card,
+.table-panel {
+  border: 3px solid rgb(23 33 31 / 12%);
+  background: rgb(255 255 255 / 74%);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+}
+
+.hero-card::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -6rem;
+  width: 15rem;
+  height: 15rem;
+  content: "";
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(243 111 69 / 70%) 0 1rem,
+    rgb(47 125 100 / 55%) 1rem 2rem
+  );
+}
+
+.eyebrow {
+  width: fit-content;
+  margin: 0 0 1.25rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-sky);
+  color: var(--color-fern);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  line-height: 1.02;
+}
+
+h1 {
+  max-width: 12ch;
+  margin-bottom: 1rem;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.hero-copy {
+  max-width: 48rem;
+  color: var(--color-muted);
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.55;
+}
+
+.touch-button,
+.table-choice,
+.text-button {
+  min-height: var(--touch-target);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.touch-button:focus-visible,
+.table-choice:focus-visible,
+.text-button:focus-visible {
+  outline: 5px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.touch-button--primary {
+  background: var(--color-coral);
+  color: var(--color-white);
+}
+
+.touch-button--secondary {
+  background: var(--color-white);
+  color: var(--color-coral-dark);
+  box-shadow: inset 0 0 0 3px rgb(179 72 41 / 35%);
+}
+
+.table-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-md);
+}
+
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(4.5rem, 1fr));
+  gap: clamp(0.7rem, 2vw, 1rem);
+}
+
+.table-choice {
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 4px solid rgb(47 125 100 / 20%);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  box-shadow: 0 12px 28px rgb(23 33 31 / 10%);
+}
+
+.table-choice:hover {
+  border-color: var(--color-fern);
+}
+
+.app-shell--practice {
+  grid-template-columns: minmax(0, 54rem);
+  justify-content: center;
+}
+
+.practice-card {
+  text-align: center;
+}
+
+.practice-card h1 {
+  max-width: none;
+}
+
+.practice-prompt {
+  width: fit-content;
+  min-width: min(100%, 22rem);
+  margin: 2rem auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 4px dashed rgb(47 125 100 / 45%);
+  border-radius: var(--radius-md);
+  background: var(--color-sky);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 9vw, 6rem);
+  font-weight: 800;
+}
+
+.text-button {
+  min-width: 12rem;
+  padding: 0 1.25rem;
+  background: var(--color-white);
+  color: var(--color-coral-dark);
+  box-shadow: inset 0 0 0 3px rgb(179 72 41 / 35%);
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  h1 {
+    max-width: 10ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

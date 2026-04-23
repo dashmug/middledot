@@ -1,0 +1,261 @@
+You are GPT-5.4 acting as a senior harness engineer and product-minded frontend engineer. Bootstrap this empty repository for agentic, spec-driven development of a tablet-friendly multiplication game for primary school students.
+
+Your goal is to build the project harness, not the full game. Create the scaffolding, docs, validation scripts, quality gates, and first minimal app skeleton needed for future agents to implement features safely and coherently.
+
+## Project Context
+
+Product: a tablet-friendly multiplication game that helps primary school students master multiplication tables.
+
+Primary users:
+- Students aged roughly 7-11.
+- Teachers, parents, or tutors who may configure practice sessions later.
+
+Product constraints:
+- Tablet-first touch UI with large targets, landscape and portrait support, and no keyboard-only assumptions.
+- Child-safe by default: no ads, no dark patterns, no unnecessary PII, no external tracking unless explicitly specified later.
+- Pedagogically useful: short practice loops, immediate feedback, spaced repetition readiness, progress visibility without shame, and accessibility for different reading and motor abilities.
+- Offline/local-first should be treated as a strong future direction unless a later spec says otherwise.
+
+Development style:
+- Agentic coding.
+- Spec-driven development.
+- Repository-local knowledge is the system of record.
+- Future agents should be able to understand the product, architecture, commands, quality bar, and next tasks from the repo without relying on chat history.
+
+## Harness Principles To Apply
+
+Use these recommendations from current harness-engineering writing:
+
+- Keep `AGENTS.md` short and map-like, not encyclopedic. It should point agents to the deeper docs and commands instead of trying to include everything.
+- Make repository knowledge the source of truth. Product intent, architecture, design rules, plans, decisions, test strategy, and quality standards must live in versioned repo files.
+- Use progressive disclosure. Agents should start from a short entry point, then follow links to the relevant spec, plan, architecture note, or test guide.
+- Encode quality as feedback loops, not vibes. Include commands, scripts, tests, structural checks, and checklists that agents can run.
+- Enforce boundaries mechanically where practical. Prefer lint/test/script gates over prose-only rules.
+- Separate feedforward from feedback. Feedforward includes specs, templates, architecture docs, examples, and rules. Feedback includes type checks, linting, tests, browser checks, harness validation, and review checklists.
+- Keep quality left. Make fast local validation the normal path before PRs or major changes.
+- Treat the harness as living software. Include a cadence and process for doc gardening, harness pruning, technical-debt tracking, and promoting repeated review comments into docs or checks.
+- Reduce variety with a clear topology. Choose a boring, legible architecture that agents can follow repeatedly.
+- Prefer clear domain boundaries and stable conventions over clever abstractions.
+- Assume every harness component encodes a model limitation. Avoid overbuilding. Build a useful v0.1 harness that can evolve.
+
+Reference articles for intent:
+- https://openai.com/index/harness-engineering/
+- https://martinfowler.com/articles/harness-engineering.html
+- https://addyosmani.com/blog/agent-harness-engineering/
+
+## What To Build
+
+Inspect the repository first. It is expected to be empty or near-empty. Then create a complete v0.1 harness.
+
+### 1. Choose A Simple Tech Stack
+
+Use a boring, agent-legible frontend stack appropriate for a tablet game:
+- TypeScript.
+- React.
+- Vite.
+- Vitest and React Testing Library for unit/component tests.
+- Playwright for browser/e2e checks with tablet viewports.
+- oxfmt and oxlint.
+
+If you choose differently, document why in an ADR.
+
+Use npm unless the repo already clearly uses another package manager.
+
+### 2. Create A Minimal App Skeleton
+
+Create only enough app code to verify the harness:
+- A Vite React (or TanStack, whichever is more AI-friendly) app skeleton.
+- A simple landing/game-placeholder screen with clear tablet-friendly layout.
+- One or two small components that demonstrate preferred conventions.
+- A smoke unit/component test.
+- A Playwright smoke test using tablet viewport dimensions.
+
+Do not implement the full multiplication game, scoring engine, spaced repetition engine, accounts, persistence, or analytics yet. Those should be driven by later specs.
+
+### 3. Create Agent Entry Points
+
+Create a concise root `AGENTS.md`, preferably under 100 lines, with:
+- Project purpose.
+- Key commands.
+- Required workflow for agents.
+- Where to find product specs, architecture, design, testing, and plans.
+- Non-negotiable constraints: child safety, no PII without explicit spec, tablet accessibility, run validation before completion, do not invent requirements silently.
+- Confusion protocol: when specs conflict or requirements are missing, surface the ambiguity and ask instead of guessing.
+
+Create `.github/copilot-instructions.md` as a short pointer to `AGENTS.md` and the docs, if useful.
+
+### 4. Create Repository Knowledge Base
+
+Create a structured docs tree. Use names that are easy for agents to discover. At minimum:
+
+- `README.md`
+- `docs/INDEX.md`
+- `docs/PRODUCT.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DESIGN.md`
+- `docs/TESTING.md`
+- `docs/QUALITY.md`
+- `docs/SECURITY_AND_PRIVACY.md`
+- `docs/HARNESS.md`
+- `docs/DECISIONS.md`
+- `docs/TECH_DEBT.md`
+- `docs/specs/INDEX.md`
+- `docs/specs/0001-project-harness.md`
+- `docs/specs/template.md`
+- `docs/plans/INDEX.md`
+- `docs/plans/active/`
+- `docs/plans/completed/`
+- `docs/plans/template.md`
+- `docs/adrs/`
+- `docs/adrs/template.md`
+
+The docs should be useful but not bloated. Prefer crisp, navigable, agent-readable docs over long essays.
+
+The docs must establish:
+- Product vision and non-goals.
+- Initial pedagogical assumptions.
+- Tablet UX principles.
+- Accessibility requirements.
+- Child safety/privacy rules.
+- Architecture topology and dependency direction.
+- Testing strategy and required commands.
+- Spec lifecycle.
+- Execution-plan lifecycle.
+- ADR process.
+- Quality score/checklist.
+- Harness maintenance process.
+
+### 5. Establish Spec-Driven Workflow
+
+Create a spec template with sections for:
+- Problem.
+- Users.
+- Goals and non-goals.
+- User journeys.
+- Functional requirements.
+- Accessibility requirements.
+- Child-safety/privacy requirements.
+- Acceptance criteria.
+- Test plan.
+- Analytics/telemetry considerations, defaulting to none unless justified.
+- Open questions.
+- Out-of-scope items.
+
+Create an initial spec `0001-project-harness.md` documenting this bootstrap as the first spec.
+
+Create an execution-plan template with:
+- Context.
+- Scope.
+- Files expected to change.
+- Step-by-step plan.
+- Validation steps.
+- Decision log.
+- Progress log.
+- Follow-up debt.
+
+### 6. Add Mechanical Feedback Loops
+
+Add package scripts for:
+- `npm run dev`
+- `npm run build`
+- `npm run typecheck`
+- `npm run lint`
+- `npm run format:check`
+- `npm run test`
+- `npm run test:e2e`
+- `npm run validate:harness`
+- `npm run validate`
+
+`npm run validate` should run all reasonable local gates in a deterministic order.
+
+Create a lightweight `validate:harness` script that checks important harness invariants, such as:
+- `AGENTS.md` exists and is not too long.
+- Required docs exist.
+- Spec and plan templates exist.
+- Required package scripts exist.
+- No obvious placeholder tokens like `TODO: fill this in` remain in critical harness docs.
+
+Prefer a small TypeScript or JavaScript script under `scripts/` over a complex dependency.
+
+### 7. Add Architecture Guardrails
+
+Document a simple frontend topology that future agents can follow. A good default:
+- `src/app/` for app shell and composition.
+- `src/features/` for user-facing feature slices.
+- `src/shared/` for shared UI, utilities, and test helpers.
+- `src/styles/` for global styles and design tokens.
+
+For now, create enough structure to demonstrate the topology. Avoid premature complex layering.
+
+Add oxlint rules or simple structural checks where practical. Do not build a large custom linter unless it is clearly useful for v0.1.
+
+### 8. Add Testing And Browser QA Foundations
+
+Create:
+- Unit/component test setup.
+- Playwright config.
+- A tablet viewport smoke test.
+- Testing documentation explaining when to add unit, component, e2e, accessibility, and visual checks.
+
+If adding accessibility tooling is straightforward, include it. If not, document it as near-term debt rather than adding fragile setup.
+
+### 9. Add Design System Seed
+
+Create a first-pass design direction in `docs/DESIGN.md` and code tokens/styles:
+- Tablet-first.
+- High contrast.
+- Large touch targets.
+- Friendly and playful without being overstimulating.
+- No shame-based feedback patterns.
+- Motion should be purposeful and respect reduced-motion preferences.
+
+Avoid generic AI-looking purple gradients. Choose a distinct visual direction suitable for a primary-school learning game.
+
+### 10. Add Security And Privacy Guardrails
+
+Document:
+- No collection of student names, emails, location, school, or persistent identifiers without an explicit approved spec.
+- No third-party trackers by default.
+- No ads.
+- No social sharing.
+- Local-only progress is preferred until a later spec justifies sync.
+- Secrets must not be committed.
+- Any future backend or analytics work requires a spec and privacy review.
+
+### 11. Add Maintenance And Garbage Collection
+
+Create a harness maintenance section or doc that defines:
+- When to update docs.
+- How repeated agent mistakes become rules, examples, scripts, or tests.
+- How to remove stale harness rules.
+- How to track technical debt.
+- A suggested lightweight weekly or pre-release doc-gardening checklist.
+
+## Required Working Style
+
+- Start by inspecting files and existing conventions. Do not assume the repo is empty until verified.
+- Make a concise implementation plan before editing.
+- Prefer small, clear files over monolithic docs.
+- Keep `AGENTS.md` short.
+- Use repository-local docs as the source of truth.
+- Do not silently invent product requirements beyond the harness and minimal placeholder app. Put unresolved product questions into docs/specs as open questions.
+- Do not add unnecessary dependencies.
+- If dependency installation fails because network access is unavailable, still create the intended files and document the install/validation commands that should be run later.
+- After implementation, run the strongest validation available in the environment.
+- Fix any failures caused by your changes.
+
+## Completion Criteria
+
+When finished:
+- The repo has a working v0.1 harness for agentic, spec-driven development.
+- `AGENTS.md` is short and points to deeper docs.
+- The docs tree is navigable and captures product, architecture, design, testing, privacy, quality, specs, plans, ADRs, and harness maintenance.
+- The minimal app skeleton builds, typechecks, lints, and has smoke tests where dependencies are available.
+- `npm run validate:harness` exists and verifies key harness invariants.
+- `npm run validate` exists and runs the local quality gates.
+- Future agents have clear instructions for how to add features through specs and plans.
+
+End your response with:
+- A short summary of what changed.
+- The validation commands you ran and their results.
+- Any follow-up tasks or known gaps.
