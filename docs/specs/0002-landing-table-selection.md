@@ -98,8 +98,8 @@ The current landing page is only a placeholder. Students need a clear first acti
 - Visually show each table choice as a number only.
 - Default state must not preselect a table.
 - Selecting a table immediately replaces the landing chooser with a table-specific practice screen.
-- The practice screen must name the selected table and show an initial prompt such as `7 x 1 = ?`.
-- The practice screen must provide a way to choose another table.
+- The practice screen must show a table-specific prompt such as `7 &times; 1`.
+- The practice screen must provide a neutral, non-danger navigation action back to table selection.
 - Replace harness-placeholder copy with setup-oriented product copy.
 - Do not store the selected table outside component state.
 

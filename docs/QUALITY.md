@@ -5,6 +5,7 @@ Quality means future agents can safely understand, modify, test, and validate th
 ## Review Checklist
 
 - The change is backed by a spec or updates one.
+- The task has clear success criteria, constraints, and stopping conditions.
 - Product behavior is child-safe and privacy-preserving.
 - Tablet portrait and landscape needs are considered.
 - Touch targets remain large enough.

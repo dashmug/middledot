@@ -29,10 +29,13 @@ Middle Dot is a tablet-first multiplication practice game for primary school stu
 ## Required Workflow
 
 1. Read the relevant spec and plan before changing code.
-2. If no spec exists for product behavior, create or update one before implementation.
-3. Keep changes small, typed, tested, and aligned with `src/app`, `src/features`, `src/shared`, and `src/styles`.
-4. Run the strongest relevant validation before finishing; prefer `npm run validate` when dependencies are installed.
-5. Update docs when behavior, architecture, commands, or constraints change.
+2. Define the concrete success conditions from the task, spec, and existing tests before implementation.
+3. If no spec exists for product behavior, create or update one before implementation.
+4. Reuse existing patterns before adding new abstractions, helpers, or dependencies.
+5. Keep changes small, typed, tested, and aligned with `src/app`, `src/features`, `src/shared`, and `src/styles`.
+6. Run the strongest relevant validation before finishing; prefer `npm run validate` when dependencies are installed.
+7. Update docs when behavior, architecture, commands, or constraints change.
+8. If blocked after checking repo context, stop and report the blocker, safest default, and next concrete step.
 
 ## Non-Negotiables
 
