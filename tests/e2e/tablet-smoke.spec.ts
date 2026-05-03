@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("starts practice after choosing a multiplication table", async ({ page }) => {
+test("starts with-choices practice after choosing a multiplication table", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: /choose your times table/i })).toBeVisible();
@@ -22,6 +22,10 @@ test("starts practice after choosing a multiplication table", async ({ page }) =
   }
 
   await page.getByRole("button", { name: "Choose 7 times table" }).click();
+  await expect(page.getByRole("heading", { name: /how do you want to practise/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /with choices/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /without choices/i })).toBeVisible();
+  await page.getByRole("button", { name: /with choices/i }).click();
 
   const practiceCard = page.locator(".practice-card");
   const practiceCardBox = await practiceCard.boundingBox();
@@ -64,4 +68,49 @@ test("starts practice after choosing a multiplication table", async ({ page }) =
     "1",
   );
   await expect(page.getByRole("button", { name: /back to tables/i })).toBeVisible();
+});
+
+test("starts typed practice without choices and submits an answer", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "Choose 7 times table" }).click();
+  await expect(page.getByRole("heading", { name: /how do you want to practise/i })).toBeVisible();
+  await page.getByRole("button", { name: /without choices/i }).click();
+
+  await expect(page.getByText(/without choices/i)).toBeVisible();
+  await expect(page.getByLabel("Current practice question")).toContainText("7 ×");
+  await expect(page.getByRole("spinbutton", { name: /type your answer/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /submit answer/i })).toBeDisabled();
+  await expect(page.getByRole("button", { name: /choose answer/i })).toHaveCount(0);
+  await expect(page.getByRole("progressbar", { name: /practice completion/i })).toHaveAttribute(
+    "aria-valuemax",
+    "13",
+  );
+
+  const formBox = await page.locator(".typed-answer-form").boundingBox();
+  const inputBox = await page.locator(".typed-answer-input").boundingBox();
+  const submitBox = await page.locator(".typed-answer-submit").boundingBox();
+
+  expect(formBox).not.toBeNull();
+  expect(inputBox).not.toBeNull();
+  expect(submitBox).not.toBeNull();
+  if (formBox && inputBox && submitBox) {
+    expect(Math.abs(inputBox.x - formBox.x)).toBeLessThan(1);
+    expect(Math.abs(submitBox.x - formBox.x)).toBeLessThan(1);
+    expect(Math.abs(inputBox.width - formBox.width)).toBeLessThan(1);
+    expect(Math.abs(submitBox.width - formBox.width)).toBeLessThan(1);
+  }
+
+  const questionText = await page.getByLabel("Current practice question").textContent();
+  const multiplicand = Number(questionText?.match(/7 × (\d+)/)?.[1]);
+  const correctAnswer = 7 * multiplicand;
+
+  await page.getByRole("spinbutton", { name: /type your answer/i }).fill(String(correctAnswer));
+  await page.getByRole("button", { name: /submit answer/i }).click();
+
+  await expect(page.getByRole("status")).toHaveText(/nice work/i);
+  await expect(page.getByRole("progressbar", { name: /practice completion/i })).toHaveAttribute(
+    "aria-valuenow",
+    "1",
+  );
 });

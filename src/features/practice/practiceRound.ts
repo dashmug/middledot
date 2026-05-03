@@ -1,3 +1,5 @@
+export type PracticeMode = "withChoices" | "withoutChoices";
+
 export type PracticeRound = "easy" | "medium" | "hard";
 
 export type PracticeStatus = PracticeRound | "complete";
@@ -31,6 +33,11 @@ export const multiplicands = Array.from({ length: 13 }, (_, index) => index);
 
 export const totalPracticeAnswers = multiplicands.length * practiceRounds.length;
 
+const practiceModeBaseTotals: Record<PracticeMode, number> = {
+  withChoices: totalPracticeAnswers,
+  withoutChoices: multiplicands.length,
+};
+
 const roundChoiceCounts: Record<PracticeRound, number> = {
   easy: 2,
   medium: 3,
@@ -53,19 +60,30 @@ export function getNextRound(round: PracticeRound): PracticeStatus {
   return "complete";
 }
 
+export function getNextPracticeStatus(mode: PracticeMode, round: PracticeRound): PracticeStatus {
+  if (mode === "withoutChoices") {
+    return "complete";
+  }
+
+  return getNextRound(round);
+}
+
 export function getPracticeProgress(
   roundStateOrStatus: PracticeRoundState | "complete",
+  mode: PracticeMode = "withChoices",
 ): PracticeProgress {
+  const baseTotal = getPracticeBaseTotal(mode);
+
   if (roundStateOrStatus === "complete") {
     return {
-      completed: totalPracticeAnswers,
-      total: totalPracticeAnswers,
+      completed: baseTotal,
+      total: baseTotal,
     };
   }
 
   const remainingReviewQuestions = getRemainingReviewQuestions(roundStateOrStatus);
-  const total = totalPracticeAnswers + remainingReviewQuestions;
-  const remaining = getRemainingBaseQuestions(roundStateOrStatus) + remainingReviewQuestions;
+  const total = baseTotal + remainingReviewQuestions;
+  const remaining = getRemainingBaseQuestions(roundStateOrStatus, mode) + remainingReviewQuestions;
 
   return {
     completed: total - remaining,
@@ -73,9 +91,16 @@ export function getPracticeProgress(
   };
 }
 
-function getRemainingBaseQuestions(roundState: PracticeRoundState) {
+export function getPracticeBaseTotal(mode: PracticeMode) {
+  return practiceModeBaseTotals[mode];
+}
+
+function getRemainingBaseQuestions(roundState: PracticeRoundState, mode: PracticeMode) {
   const currentRoundRemaining = roundState.isRetryingMisses ? 0 : roundState.queue.length;
-  const futureRoundCount = practiceRounds.length - practiceRounds.indexOf(roundState.round) - 1;
+  const futureRoundCount =
+    mode === "withoutChoices"
+      ? 0
+      : practiceRounds.length - practiceRounds.indexOf(roundState.round) - 1;
 
   return currentRoundRemaining + futureRoundCount * multiplicands.length;
 }

@@ -6,6 +6,8 @@ Spec: [../../specs/0003-randomized-practice-rounds.md](../../specs/0003-randomiz
 
 The app currently transitions from table selection to a static single prompt. This change adds the first real practice loop with randomized queues, mistake retry, and easy/medium/hard multiple-choice rounds.
 
+The next change inserts a practice mode chooser after table selection. The existing with-choices path stays intact, while a new without-choices path adds a typed-answer round that keeps the same retry, review, progress, and attempt-counting rules.
+
 ## Scope
 
 - Add pure practice-round logic for shuffling, queue advancement, round progression, and choice generation.
@@ -19,6 +21,9 @@ The app currently transitions from table selection to a static single prompt. Th
 - Make the progress bar reflect remaining required questions so pending review questions prevent full progress.
 - Track correct attempts and total attempts for the active table and show a rounded percentage on completion.
 - Apply the design-review polish pass: larger task area, secondary back navigation, centered round context, and non-overlapping portrait decoration.
+- Add a practice mode chooser between table selection and practice start.
+- Preserve the current with-choices easy/medium/hard progression behind the chooser.
+- Add a without-choices typed mode with a numeric input field, submit button, single randomized round, same-round review, and a 13-fact base progress total.
 - Update component/unit and Playwright tests.
 
 ## Files Expected To Change
@@ -30,6 +35,7 @@ The app currently transitions from table selection to a static single prompt. Th
 - `src/styles/global.css`
 - `tests/e2e/tablet-smoke.spec.ts`
 - `docs/specs/0003-randomized-practice-rounds.md`
+- `docs/plans/active/0003-randomized-practice-rounds.md`
 
 ## Tasks
 
@@ -73,6 +79,22 @@ The app currently transitions from table selection to a static single prompt. Th
   - Acceptance: pending review questions keep progress below full progress; progress reaches full only after no current questions and no review questions remain; progress max includes pending retry obligations.
   - Verify: `make test`
   - Files: `src/features/practice/practiceRound.ts`, `src/features/practice/practiceRound.test.ts`, `src/app/App.test.tsx`, `docs/specs/0003-randomized-practice-rounds.md`
+- [x] Task: Add practice mode chooser and mode-aware round logic
+  - Acceptance: after table selection the app offers with choices and without choices; practice logic supports a single typed without-choices round with a 13-fact base total while preserving the existing with-choices easy/medium/hard path and retry/review rules.
+  - Verify: `make test`
+  - Files: `src/features/practice/practiceRound.ts`, `src/features/practice/practiceRound.test.ts`, `src/features/practice/PracticePlaceholder.tsx`, `src/app/App.test.tsx`
+- [x] Task: Wire typed-answer practice UI
+  - Acceptance: without-choices mode renders one numeric input field plus a submit button, records attempts on submit, keeps the same question active after incorrect answers, advances after correct answers, and shows mode-appropriate completion copy.
+  - Verify: `make test`
+  - Files: `src/features/practice/PracticePlaceholder.tsx`, `src/app/App.test.tsx`, `src/styles/global.css`
+- [x] Task: Cover both practice modes on tablet
+  - Acceptance: Playwright covers the chooser flow and representative answer flow for both with-choices and without-choices modes.
+  - Verify: `make test-e2e`
+  - Files: `tests/e2e/tablet-smoke.spec.ts`
+- [x] Task: Re-run full validation
+  - Acceptance: the new mode passes the full local validation gate without regressing the with-choices path.
+  - Verify: `make validate`
+  - Files: none expected
 
 ## Validation
 
@@ -92,6 +114,10 @@ The app currently transitions from table selection to a static single prompt. Th
 - 2026-04-26: Progress reflects remaining required questions; pending review questions prevent full progress.
 - 2026-04-25: Completion percentage is based on correct answer taps divided by total answer taps for the active table session.
 - 2026-04-25: Design-review polish prioritizes the practice task over secondary navigation and prevents portrait decoration overlap.
+- 2026-05-04: Table selection now branches to with-choices and without-choices practice modes.
+- 2026-05-04: Without-choices mode is one typed round with same-round review, not an easy/medium/hard progression.
+- 2026-05-04: Without-choices mode uses a numeric input field with a separate submit button.
+- 2026-05-04: Without-choices mode uses a 13-fact base progress total.
 
 ## Progress Log
 
@@ -115,6 +141,11 @@ The app currently transitions from table selection to a static single prompt. Th
 - 2026-04-25: `npm run validate` passed.
 - 2026-04-26: Added task to make progress retry-aware so full progress only appears after all review questions are cleared.
 - 2026-04-26: Implemented retry-aware progress and `npm run validate` passed.
+- 2026-05-04: Updated scope and tasks for the post-table practice mode chooser and typed-answer mode.
+- 2026-05-04: Implemented the practice mode chooser and the typed without-choices flow.
+- 2026-05-04: Added component coverage for chooser, with-choices, and without-choices practice paths.
+- 2026-05-04: Added Playwright coverage for representative with-choices and without-choices tablet flows.
+- 2026-05-04: `npm run validate` passed after formatting the changed files with `npx oxfmt`.
 
 ## Follow-Up Debt
 

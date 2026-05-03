@@ -5,7 +5,9 @@ import {
   createQuestion,
   createRoundState,
   getChoiceCount,
+  getNextPracticeStatus,
   getNextRound,
+  getPracticeBaseTotal,
   getPracticeProgress,
   multiplicands,
   shuffleNumbers,
@@ -146,6 +148,12 @@ describe("practice round logic", () => {
     expect(getNextRound("hard")).toBe("complete");
   });
 
+  it("completes immediately after the typed round in without-choices mode", () => {
+    expect(getNextPracticeStatus("withoutChoices", "easy")).toBe("complete");
+    expect(getNextPracticeStatus("withoutChoices", "medium")).toBe("complete");
+    expect(getNextPracticeStatus("withoutChoices", "hard")).toBe("complete");
+  });
+
   it("uses two, three, and four choices by round", () => {
     expect(getChoiceCount("easy")).toBe(2);
     expect(getChoiceCount("medium")).toBe(3);
@@ -195,6 +203,7 @@ describe("practice round logic", () => {
 
   it("calculates session progress across all three rounds", () => {
     expect(totalPracticeAnswers).toBe(39);
+    expect(getPracticeBaseTotal("withChoices")).toBe(39);
     expect(
       getPracticeProgress({
         round: "easy",
@@ -234,6 +243,44 @@ describe("practice round logic", () => {
     expect(getPracticeProgress("complete")).toEqual({
       completed: 39,
       total: 39,
+    });
+  });
+
+  it("calculates session progress for the single without-choices round", () => {
+    expect(getPracticeBaseTotal("withoutChoices")).toBe(13);
+    expect(
+      getPracticeProgress(
+        {
+          round: "easy",
+          queue: multiplicands,
+          retryQueue: [],
+          completed: 0,
+          isRetryingMisses: false,
+        },
+        "withoutChoices",
+      ),
+    ).toEqual({
+      completed: 0,
+      total: 13,
+    });
+    expect(
+      getPracticeProgress(
+        {
+          round: "easy",
+          queue: multiplicands.slice(3),
+          retryQueue: [1, 2],
+          completed: 3,
+          isRetryingMisses: false,
+        },
+        "withoutChoices",
+      ),
+    ).toEqual({
+      completed: 3,
+      total: 15,
+    });
+    expect(getPracticeProgress("complete", "withoutChoices")).toEqual({
+      completed: 13,
+      total: 13,
     });
   });
 });
